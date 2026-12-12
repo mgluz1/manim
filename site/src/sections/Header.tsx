@@ -34,7 +34,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a href={contato.whatsappHref} target="_blank" rel="noopener" className="btn-solid bg-laranja px-4 py-2.5 text-[15px] text-ink">
+        <a href={contato.whatsappHref} target="_blank" rel="noopener" className="btn-solid bg-verde px-4 py-2.5 text-[15px] text-ink">
           <WhatsIcon className="h-[18px] w-[18px]" />
           <span className="hidden sm:inline">Quero minha vaga</span>
           <span className="sm:hidden">Vaga</span>

@@ -1,15 +1,16 @@
-import { Logo, WhatsIcon, Arrow } from '../components/ui'
+import { Logo, WhatsIcon, Arrow, BrandDots } from '../components/ui'
 import { contato } from '../data/content'
 
 export function CtaFinal() {
   return (
-    <section className="relative overflow-hidden bg-laranja py-24 md:py-32" aria-labelledby="cta-title">
+    <section className="relative overflow-hidden bg-roxo py-24 text-white md:py-32" aria-labelledby="cta-title">
       <span
         aria-hidden="true"
-        className="math pointer-events-none absolute -right-[0.08em] -top-[0.2em] select-none text-[clamp(18rem,40vw,36rem)] font-semibold leading-none text-ink/[0.08]"
+        className="math pointer-events-none absolute -right-[0.08em] -top-[0.2em] select-none text-[clamp(18rem,40vw,36rem)] font-semibold leading-none text-white/[0.1]"
       >
         20
       </span>
+      <BrandDots className="absolute bottom-10 right-8 text-[16px] md:bottom-14 md:right-16 md:text-[22px]" />
       <div className="relative mx-auto max-w-[1240px] px-5 md:px-8">
         <p className="font-display text-sm font-bold uppercase tracking-[0.16em]">Pré-Vestibular · aulas presenciais</p>
         <h2 id="cta-title" className="display mt-5 max-w-[12ch] text-[clamp(3rem,8vw,7rem)] font-extrabold">
@@ -20,8 +21,7 @@ export function CtaFinal() {
             href={contato.whatsappHref}
             target="_blank"
             rel="noopener"
-            className="btn-solid bg-ink px-7 py-4 text-lg text-paper [--shadow:var(--color-paper)]"
-            style={{ ['--shadow' as string]: '#fbf7ee' }}
+            className="btn-solid bg-verde px-7 py-4 text-lg text-ink"
           >
             <WhatsIcon />
             Chamar no WhatsApp<span className="hidden sm:inline"> · {contato.whatsappLabel}</span>

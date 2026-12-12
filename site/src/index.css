@@ -8,12 +8,13 @@
   --color-paper-2: #f3ecdd;
   --color-ink: #24113f;
   --color-ink-soft: #4a3a66;
-  --color-roxo: #6a3bd1;
-  --color-lilas: #cdbaf5;
-  --color-verde: #1fbf75;
-  --color-marker: #86ebb4;
-  --color-laranja: #ff6a13;
-  --color-laranja-claro: #ffd2b3;
+  /* paleta da marca (arte de divulgação): só roxo e verde */
+  --color-roxo: #8b53fe;
+  --color-roxo-texto: #5d2ee0; /* roxo legível em texto pequeno sobre o papel */
+  --color-lilas: #dccbff;
+  --color-verde: #4ef586;
+  --color-verde-escuro: #0e8a4c;
+  --color-marker: #a9f8c4;
 
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-math: "Fraunces Variable", ui-serif, Georgia, serif;
@@ -112,7 +113,7 @@ body {
 .btn-solid:focus-visible,
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid var(--color-laranja);
+  outline: 3px solid var(--color-roxo);
   outline-offset: 3px;
 }
 

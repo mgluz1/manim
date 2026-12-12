@@ -9,9 +9,9 @@ const WHATS_MSG = encodeURIComponent(
 export const contato = {
   whatsappHref: `https://wa.me/${WHATS_NUMBER}?text=${WHATS_MSG}`,
   whatsappLabel: '(62) 9 9236-4060',
-  // arte: /matematica.professormanin · perfil encontrado: @professor_manim [CONFIRMAR]
-  instagramHandle: '@matematica.professormanin',
-  instagramHref: 'https://www.instagram.com/matematica.professormanin/',
+  // perfil do post enviado pelo Miguel (README do zip)
+  instagramHandle: '@matematica.professormanim',
+  instagramHref: 'https://www.instagram.com/matematica.professormanim/',
   // arte: www.professormanin.com (domínio não resolve hoje) [CONFIRMAR]
   site: 'www.professormanin.com',
   cidade: 'Goiânia - GO', // bio do Instagram @professor_manim
@@ -26,6 +26,12 @@ export const fatos = [
 ]
 
 // bio do Instagram @professor_manim
+// placa da recepção (foto do post): "Matemática · Prof. Ms. Dilermano H. de Arruda"
+export const professor = {
+  nome: 'Dilermano Honório de Arruda',
+  titulo: 'Prof. Ms.',
+}
+
 export const bio = {
   titulo: 'Mestre em matemática para vestibulares e concursos',
   lema: 'Transformando dúvidas em aprovações',

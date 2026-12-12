@@ -67,6 +67,15 @@
 
 `prefers-reduced-motion`: tudo aparece no estado final, sem pin.
 
+## Atualização: fotos reais e paleta roxo + verde
+- Fotos do post de @matematica.professormanim (zip enviado pelo Miguel) em `site/public/fotos/` (WebP): retrato com livro (hero), aula no quadro ("O seu futuro"), sala vazia com cadeiras roxas e verdes ("20 vagas"), recepção com logo na porta de vidro (professor).
+- Confirmado pela placa da recepção: **Prof. Ms. Dilermano H. de Arruda** (mestre). Handle correto: **@matematica.professormanim**.
+- Paleta oficial (arte enviada): roxo **#8B53FE**, verde **#4EF586**. Laranja removido. Texto pequeno roxo usa #5D2EE0 por contraste.
+- Formas da arte viraram elementos gráficos: bloco roxo, anel roxo, grade 3×3 de pontos verdes.
+- Logo refeita como na placa: "PROFESSOR" + √ roxo sobre o "M" + "ANIM". O vetor oficial ainda é pendência.
+- README do zip: "não republicar sem autorização". O preview na Netlify é público: confirmar autorização ou pôr senha.
+- Nota "Fidelidade à marca" sobe de 2 para **4** (falta só o vetor oficial da logo).
+
 ## Notas da rubrica
 
 ### Ciclo 1 (protótipo inicial)

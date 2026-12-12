@@ -1,14 +1,12 @@
 import { useRef } from 'react'
-import { Arrow, Polaroid, Radical, WhatsIcon } from '../components/ui'
-import { contato } from '../data/content'
+import { Arrow, BrandDots, BrandRing, Polaroid, Radical, WhatsIcon } from '../components/ui'
+import { contato, professor } from '../data/content'
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap'
 
 const chips = [
-  { t: 'π', x: '-8%', y: '6%', depth: 1.4, cls: 'bg-marker' },
-  { t: 'x²', x: '84%', y: '-4%', depth: 0.8, cls: 'bg-laranja text-ink' },
-  { t: 'Σ', x: '92%', y: '58%', depth: 1.8, cls: 'bg-paper' },
-  { t: '√Δ', x: '-10%', y: '34%', depth: 1.1, cls: 'bg-lilas' },
-  { t: 'ƒ(x)', x: '80%', y: '82%', depth: 0.6, cls: 'bg-marker' },
+  { t: 'x²', x: '86%', y: '-3%', depth: 0.8, cls: 'bg-roxo text-white' },
+  { t: 'Σ', x: '94%', y: '52%', depth: 1.8, cls: 'bg-paper' },
+  { t: 'ƒ(x)', x: '-9%', y: '48%', depth: 1.1, cls: 'bg-lilas' },
 ]
 
 export function Hero() {
@@ -23,6 +21,7 @@ export function Hero() {
         .from(split.lines, { yPercent: 110, duration: 1, stagger: 0.08 }, 0.1)
         .fromTo('.hero-title .marker', { '--marker-scale': 0 }, { '--marker-scale': 1, duration: 0.8, ease: 'power3.inOut' }, 0.55)
         .from('.hero-sub, .hero-ctas > *, .hero-seats', { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.6)
+        .from('.hero-shape', { scale: 0.6, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.2)
         .from('.hero-photo', { y: 80, rotate: 8, autoAlpha: 0, duration: 1.2 }, 0.3)
         .from('.hero-note', { scale: 0.4, rotate: -30, autoAlpha: 0, duration: 0.7, ease: 'back.out(2)' }, 1.1)
         .from('.hero-chip', { scale: 0, autoAlpha: 0, duration: 0.6, stagger: 0.06, ease: 'back.out(2.2)' }, 0.9)
@@ -80,7 +79,7 @@ export function Hero() {
           </p>
 
           <div className="hero-ctas mt-9 flex flex-wrap items-center gap-x-7 gap-y-7">
-            <a href={contato.whatsappHref} target="_blank" rel="noopener" className="btn-solid bg-laranja px-6 py-4 text-lg text-ink">
+            <a href={contato.whatsappHref} target="_blank" rel="noopener" className="btn-solid bg-verde px-6 py-4 text-lg text-ink">
               <WhatsIcon />
               Garanta sua vaga agora
             </a>
@@ -93,21 +92,37 @@ export function Hero() {
           <div className="hero-seats mt-10 flex items-center gap-4">
             <div className="grid grid-cols-10 gap-1" aria-hidden="true">
               {Array.from({ length: 20 }, (_, i) => (
-                <span key={i} className="h-2.5 w-2.5 rounded-[3px] bg-roxo/80" />
+                <span key={i} className="h-2.5 w-2.5 rounded-[3px] bg-roxo" />
               ))}
             </div>
             <p className="text-[15px] font-medium">
-              Apenas <span className="math text-xl font-semibold text-roxo">20</span> vagas por turma
+              Apenas <span className="math text-xl font-semibold text-roxo-texto">20</span> vagas por turma
             </p>
           </div>
         </div>
 
         <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
-          <div data-depth="0.35" className="hero-photo relative mx-auto w-[82%] rotate-[2.5deg]">
-            <Polaroid src="/professor.png" alt="Professor Manim de camisa lilás segurando um livro" />
+          {/* bloco roxo e formas da arte */}
+          <div data-depth="0.15" aria-hidden="true" className="hero-shape absolute inset-y-[6%] left-[14%] right-[-6%] rounded-[28px] bg-roxo" />
+          <div data-depth="0.6" className="hero-shape absolute -left-[6%] -top-[5%] w-[28%]">
+            <BrandRing className="w-full" />
+          </div>
+          <div data-depth="0.9" className="hero-shape absolute bottom-[10%] right-[-2%] text-[13px] md:text-[15px]">
+            <BrandDots />
           </div>
 
-          <div data-depth="1" className="hero-note absolute -bottom-8 -left-2 w-[44%] -rotate-[7deg] rounded-[4px] bg-laranja p-4 shadow-[6px_8px_0_rgb(36_17_63)] md:-left-4">
+          <div data-depth="0.35" className="hero-photo relative mx-auto w-[80%] rotate-[2.5deg]">
+            <Polaroid
+              src="/fotos/professor.webp"
+              width={900}
+              height={1125}
+              eager
+              position="50% 20%"
+              alt={`${professor.titulo} ${professor.nome}, o Professor Manim, segurando um livro numa sala de aula com cadeiras roxas e verdes`}
+            />
+          </div>
+
+          <div data-depth="1" className="hero-note absolute -bottom-8 -left-2 w-[44%] -rotate-[7deg] rounded-[4px] bg-verde p-4 shadow-[6px_8px_0_rgb(36_17_63)] md:-left-4">
             <p className="display text-[clamp(1.15rem,2vw,1.6rem)] font-extrabold leading-[1.02]">O seu futuro me interessa!</p>
           </div>
 

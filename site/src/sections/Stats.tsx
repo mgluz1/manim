@@ -10,7 +10,7 @@ export function Marquee() {
         {items.map((t, i) => (
           <span key={i} className={`${i % 2 ? 'math text-marker' : 'display font-bold'} text-2xl md:text-3xl`}>
             {t}
-            <span className="ml-10 text-laranja">✳</span>
+            <span className="ml-10 text-roxo">✳</span>
           </span>
         ))}
       </div>

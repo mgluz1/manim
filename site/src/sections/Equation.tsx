@@ -13,7 +13,7 @@ function Struck({ children }: { children: string }) {
   return (
     <span className="relative inline-block">
       {children}
-      <span className="eq-strike absolute left-[-6%] top-1/2 h-[0.09em] w-[112%] origin-left -rotate-[18deg] rounded-full bg-laranja" />
+      <span className="eq-strike absolute left-[-6%] top-1/2 h-[0.09em] w-[112%] origin-left -rotate-[18deg] rounded-full bg-roxo" />
     </span>
   )
 }
@@ -90,7 +90,7 @@ export function Equation() {
       <div className="mx-auto flex w-full max-w-[1240px] flex-1 flex-col px-5 pt-24 md:px-8 md:pt-28">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-roxo">A aula, em uma equação</p>
+            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-roxo-texto">A aula, em uma equação</p>
             <h2 id="aula-title" className="relative mt-3 h-[2.3em] w-[min(80vw,24ch)] font-display text-[clamp(1.5rem,3vw,2.4rem)] font-bold leading-[1.1] tracking-[-0.02em]">
               {captions.map((c, i) => (
                 <span key={c.k} className={`eq-cap eq-cap-${i} absolute inset-x-0 top-0`}>
@@ -140,7 +140,7 @@ export function Equation() {
         </div>
       </div>
       <div className="h-1.5 w-full bg-ink/10">
-        <div className="eq-progress h-full w-full origin-left scale-x-0 bg-laranja" />
+        <div className="eq-progress h-full w-full origin-left scale-x-0 bg-roxo" />
       </div>
 
       {/* versão textual para leitores de tela */}
@@ -159,8 +159,8 @@ function Op({ children, className = '' }: { children: string; className?: string
 function Term({ n, label, accent, className = '' }: { n: string; label: string; accent?: boolean; className?: string }) {
   return (
     <span className={`eq-term flex flex-col items-center ${className}`}>
-      <span className={`math leading-none font-medium ${accent ? 'text-roxo' : ''}`}>{accent ? <span className="marker">{n}</span> : n}</span>
-      <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="mt-2 h-4 w-full text-laranja" aria-hidden="true">
+      <span className={`math leading-none font-medium ${accent ? 'text-roxo-texto' : ''}`}>{accent ? <span className="marker">{n}</span> : n}</span>
+      <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="mt-2 h-4 w-full text-roxo" aria-hidden="true">
         <path d="M2 2 Q2 10 20 10 H88 Q100 10 100 18 Q100 10 112 10 H180 Q198 10 198 2" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       <span className="mt-2 max-w-[13ch] text-center font-display text-[clamp(0.85rem,1.3vw,1.1rem)] font-semibold leading-tight tracking-normal">

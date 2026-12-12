@@ -68,63 +68,81 @@ export function Radical({ children, className = '', color = 'currentColor', draw
   )
 }
 
-/* ---------- Logo (recriada em tipografia até chegar o arquivo oficial) ---------- */
+/* ---------- Logo (recriada a partir da placa da recepção até chegar o vetor oficial) ---------- */
 export function Logo({ tone = 'ink', className = '' }: { tone?: 'ink' | 'paper'; className?: string }) {
   const color = tone === 'ink' ? 'text-ink' : 'text-paper'
   return (
     <span className={`inline-flex flex-col leading-none ${color} ${className}`} aria-label="Professor Manim">
-      <span aria-hidden="true" className="font-body text-[0.62em] font-semibold uppercase tracking-[0.22em] opacity-80">
+      <span aria-hidden="true" className="pl-[0.9em] font-display text-[0.62em] font-extrabold uppercase tracking-[0.16em]">
         Professor
       </span>
-      <span aria-hidden="true" className="display text-[1.55em] font-extrabold">
-        <Radical color="var(--color-verde)">Manim</Radical>
+      <span aria-hidden="true" className="display flex items-end text-[1.5em] font-extrabold uppercase tracking-[-0.02em]">
+        <Radical color="var(--color-roxo)">
+          <span className="text-roxo">M</span>
+        </Radical>
+        ANIM
       </span>
     </span>
   )
 }
 
-/* ---------- Foto em polaroid, com fallback enquanto não chega a oficial ---------- */
+/* ---------- Formas da arte de divulgação: anel roxo e grade 3×3 de pontos verdes ---------- */
+export function BrandRing({ className = '' }: { className?: string }) {
+  return <span aria-hidden="true" className={`pointer-events-none block aspect-square rounded-full border-[0.9rem] border-roxo ${className}`} />
+}
+
+export function BrandDots({ className = '', cols = 3, rows = 3 }: { className?: string; cols?: number; rows?: number }) {
+  return (
+    <span aria-hidden="true" className={`pointer-events-none grid gap-[0.55em] ${className}`} style={{ gridTemplateColumns: `repeat(${cols}, 1em)` }}>
+      {Array.from({ length: cols * rows }, (_, i) => (
+        <span key={i} className="brand-dot block h-[1em] w-[1em] rounded-full bg-verde" />
+      ))}
+    </span>
+  )
+}
+
+/* ---------- Foto em polaroid ---------- */
 export function Polaroid({
   src,
   alt,
   className = '',
   tape = 'var(--color-marker)',
   caption,
+  aspect = 'aspect-[4/5]',
+  position = 'center',
+  width,
+  height,
+  eager,
 }: {
   src: string
   alt: string
   className?: string
   tape?: string
   caption?: ReactNode
+  aspect?: string
+  position?: string
+  width: number
+  height: number
+  eager?: boolean
 }) {
-  const [failed, setFailed] = useState(false)
   return (
     <figure className={`relative rounded-[6px] bg-white p-3 pb-4 shadow-[0_30px_60px_-25px_rgb(36_17_63/0.45),0_2px_0_rgb(36_17_63/0.06)] ${className}`}>
-      <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3" style={{ ['--tape' as string]: tape }} />
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-lilas">
-        {!failed ? (
-          <img src={src} alt={alt} onError={() => setFailed(true)} className="h-full w-full object-cover object-top" />
-        ) : (
-          <PhotoPlaceholder />
-        )}
+      <span className="tape -top-3 left-1/2 z-10 -translate-x-1/2 -rotate-3" style={{ ['--tape' as string]: tape }} />
+      <div className={`relative overflow-hidden rounded-[3px] bg-lilas ${aspect}`}>
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : undefined}
+          decoding="async"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: position }}
+        />
       </div>
-      {caption && <figcaption className="mt-3 px-1 font-math text-lg text-ink-soft">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 px-1 font-math text-lg leading-snug text-ink-soft">{caption}</figcaption>}
     </figure>
-  )
-}
-
-function PhotoPlaceholder() {
-  return (
-    <div className="absolute inset-0 grid place-items-center overflow-hidden bg-[linear-gradient(160deg,#d9c9fb,#b89cf0)]">
-      {/* silhueta abstrata: camisa lilás + livro, só até a foto oficial chegar */}
-      <svg viewBox="0 0 200 250" className="absolute bottom-0 h-[88%] w-auto opacity-90" aria-hidden="true">
-        <circle cx="100" cy="78" r="38" fill="#24113F" opacity=".88" />
-        <path d="M22 250c4-70 36-104 78-104s74 34 78 104z" fill="#8b63e6" />
-        <rect x="112" y="168" width="52" height="66" rx="4" fill="#ff6a13" transform="rotate(-8 138 200)" />
-        <rect x="118" y="174" width="40" height="5" rx="2" fill="#fbf7ee" opacity=".8" transform="rotate(-8 138 200)" />
-      </svg>
-      <span className="confirm absolute left-3 right-3 top-3">[CONFIRMAR] foto oficial → public/professor.png</span>
-    </div>
   )
 }
 

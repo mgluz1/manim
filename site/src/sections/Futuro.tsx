@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Radical } from '../components/ui'
+import { BrandDots, Radical } from '../components/ui'
 import { gsap, SplitText, useGSAP, prefersReducedMotion } from '../lib/gsap'
 
 export function Futuro() {
@@ -13,6 +13,17 @@ export function Futuro() {
         { opacity: 0.18 },
         { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.futuro-p', start: 'top 80%', end: 'bottom 55%', scrub: true } },
       )
+      gsap.fromTo(
+        '.futuro-img',
+        { scale: 1.18, yPercent: -6 },
+        { scale: 1, yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.futuro-photo', start: 'top bottom', end: 'bottom top', scrub: true } },
+      )
+      gsap.from('.futuro-photo', {
+        clipPath: 'inset(18% 10% 18% 10% round 28px)',
+        duration: 1.3,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: '.futuro-photo', start: 'top 85%', once: true },
+      })
       gsap.from('.futuro-line', {
         yPercent: 100,
         stagger: 0.1,
@@ -44,7 +55,7 @@ export function Futuro() {
           </span>
           <span className="block overflow-hidden pb-[0.04em]">
             <span className="futuro-line block">
-              me interessa<span className="text-laranja">!</span>
+              me interessa<span className="text-verde">!</span>
             </span>
           </span>
         </h2>
@@ -56,6 +67,22 @@ export function Futuro() {
             dúvida, e a turma é pequena o bastante pra ninguém se esconder no fundo da sala.
           </p>
         </div>
+
+        <figure className="relative mt-20 md:mt-28">
+          <div className="futuro-photo relative aspect-[3/2] overflow-hidden rounded-[28px] md:aspect-[16/8]" style={{ clipPath: 'inset(0 0 0 0 round 28px)' }}>
+            <img
+              src="/fotos/aula.webp"
+              width={1440}
+              height={960}
+              loading="lazy"
+              decoding="async"
+              alt="Professor Manim explicando no quadro, cheio de contas, para alunos sentados em cadeiras roxas e verdes"
+              className="futuro-img h-full w-full object-cover object-[50%_30%]"
+            />
+          </div>
+          <BrandDots className="absolute -bottom-5 right-6 text-[14px] md:-bottom-7 md:right-10 md:text-[20px]" />
+          <figcaption className="math mt-6 text-lg text-lilas">Aula de verdade: quadro cheio, turma pequena, dúvida respondida na hora.</figcaption>
+        </figure>
       </div>
     </section>
   )
