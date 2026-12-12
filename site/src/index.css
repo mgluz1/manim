@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/instrument-sans";
+
+@theme {
+  --color-paper: #fbf7ee;
+  --color-paper-2: #f3ecdd;
+  --color-ink: #24113f;
+  --color-ink-soft: #4a3a66;
+  --color-roxo: #6a3bd1;
+  --color-lilas: #cdbaf5;
+  --color-verde: #1fbf75;
+  --color-marker: #86ebb4;
+  --color-laranja: #ff6a13;
+  --color-laranja-claro: #ffd2b3;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-math: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-body: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --grid: color-mix(in oklab, var(--color-ink) 7%, transparent);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* papel quadriculado de caderno */
+.paper-grid {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.math {
+  font-family: var(--font-math);
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.01em;
+}
+
+/* marca-texto irregular (técnica da referência) */
+.marker {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.marker::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.08em;
+  right: -0.1em;
+  bottom: 0.06em;
+  height: 0.48em;
+  background: var(--marker-color, var(--color-marker));
+  border-radius: 0.3em 0.15em 0.35em 0.12em;
+  transform: rotate(-1.2deg) scaleX(var(--marker-scale, 1));
+  transform-origin: left center;
+}
+
+/* botão com sombra sólida deslocada */
+.btn-solid {
+  --shadow: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 0 var(--shadow);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition:
+    transform 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo),
+    background-color 160ms;
+}
+.btn-solid:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--shadow);
+}
+.btn-solid:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 0 var(--shadow);
+}
+.btn-solid:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-laranja);
+  outline-offset: 3px;
+}
+
+/* fita adesiva da polaroid */
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: color-mix(in oklab, var(--tape, var(--color-marker)) 85%, transparent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px)),
+    repeating-linear-gradient(0deg, #000 0 3px, transparent 3px 5px);
+  mask-composite: add;
+}
+
+.confirm {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: #fff3a6;
+  color: #5b4a00;
+  border: 1px dashed #b39a00;
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
